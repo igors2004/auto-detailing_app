@@ -3,9 +3,11 @@ from decimal import Decimal
 from django.core.validators import MinValueValidator
 from django.db import models
 
+from django.db.models.functions import Lower
+
 
 class Service(models.Model):
-    name = models.CharField('nazwa', max_length=100, unique=True)
+    name = models.CharField('nazwa', max_length=100)
     description = models.TextField('opis', blank=True)
     price = models.DecimalField(
         'cena (zł)',
@@ -24,6 +26,13 @@ class Service(models.Model):
         verbose_name = 'usługa'
         verbose_name_plural = 'usługi'
         ordering = ['name']
+        constraints = [
+            models.UniqueConstraint(
+                Lower('name'),
+                name='unique_service_name_case_insensitive',
+                violation_error_message='Usługa o tej nazwie już istnieje (wielkość liter nie ma znaczenia).',
+            ),
+        ]
 
     def __str__(self):
         return self.name
