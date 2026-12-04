@@ -18,9 +18,10 @@
             </button>
             <div class="collapse navbar-collapse" id="mainNav">
                 <ul class="navbar-nav ms-auto">
-                    <li class="nav-item"><a class="nav-link" href="{% url 'home' %}">Strona główna</a></li>
+                    <li class="nav-item"><a class="nav-link {% if request.resolver_match.url_name == 'home' %}active{% endif %}" href="{% url 'home' %}">Strona główna</a></li>
                     <li class="nav-item"><a class="nav-link" href="#">Usługi</a></li>
                     <li class="nav-item"><a class="nav-link" href="#">Sklep</a></li>
+                    <li class="nav-item"><a class="nav-link {% if request.resolver_match.url_name == 'contact' %}active{% endif %}" href="{% url 'contact' %}">Kontakt</a></li>
                     <li class="nav-item"><a class="nav-link" href="#">Zaloguj</a></li>
                 </ul>
             </div>

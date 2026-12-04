@@ -1,0 +1,33 @@
+{% extends 'core/base.html' %}
+
+{% block title %}Kontakt – Studio Auto Detailingu{% endblock %}
+
+{% block content %}
+<h1 class="mb-4">Kontakt</h1>
+
+<div class="row g-4">
+    <div class="col-md-6">
+        <div class="card h-100">
+            <div class="card-body">
+                <h2 class="h5 card-title">Dane kontaktowe</h2>
+                <p class="mb-1">Studio Auto Detailingu</p>
+                <p class="mb-1">ul. Przykładowa 12, 00-001 Warszawa</p>
+                <p class="mb-1">Tel.: +48 123 456 789</p>
+                <p class="mb-0">E-mail: kontakt@example.com</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card h-100">
+            <div class="card-body">
+                <h2 class="h5 card-title">Godziny otwarcia</h2>
+                <table class="table table-sm mb-0">
+                    <tr><td>Poniedziałek – piątek</td><td>8:00 – 18:00</td></tr>
+                    <tr><td>Sobota</td><td>9:00 – 14:00</td></tr>
+                    <tr><td>Niedziela</td><td>nieczynne</td></tr>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
