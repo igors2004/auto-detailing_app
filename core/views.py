@@ -3,4 +3,4 @@ from django.shortcuts import render
 
 
 def home(request):
-    return HttpResponse("Witaj w studiu auto detailingu!")
+    return render(request, 'core/home.html')
