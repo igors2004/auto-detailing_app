@@ -1,0 +1,42 @@
+{% extends 'core/base.html' %}
+
+{% block title %}Sklep – Studio Auto Detailingu{% endblock %}
+
+{% block content %}
+<h1 class="mb-4">Sklep</h1>
+
+<div class="mb-4 d-flex flex-wrap gap-2">
+    <a href="{% url 'product_list' %}" class="btn btn-sm {% if not selected_category %}btn-dark{% else %}btn-outline-dark{% endif %}">Wszystkie</a>
+    {% for category in categories %}
+    <a href="{% url 'product_list' %}?kategoria={{ category.id }}" class="btn btn-sm {% if category.id == selected_category %}btn-dark{% else %}btn-outline-dark{% endif %}">{{ category.name }}</a>
+    {% endfor %}
+</div>
+
+<div class="row g-4">
+    {% for product in products %}
+    <div class="col-sm-6 col-lg-4">
+        <div class="card h-100">
+            {% if product.image %}
+            <img src="{{ product.image.url }}" class="card-img-top product-img" alt="{{ product.name }}">
+            {% else %}
+            <div class="product-img bg-light d-flex align-items-center justify-content-center text-muted">Brak zdjęcia</div>
+            {% endif %}
+            <div class="card-body">
+                <p class="small text-muted mb-1">{{ product.category.name }}</p>
+                <h2 class="h6 card-title">{{ product.name }}</h2>
+            </div>
+            <div class="card-footer bg-transparent d-flex justify-content-between align-items-center">
+                <span class="fw-bold">{{ product.price }} zł</span>
+                {% if product.stock > 0 %}
+                <span class="badge text-bg-success">Dostępny</span>
+                {% else %}
+                <span class="badge text-bg-secondary">Brak w magazynie</span>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    {% empty %}
+    <p>Brak produktów w tej kategorii.</p>
+    {% endfor %}
+</div>
+{% endblock %}

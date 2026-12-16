@@ -20,7 +20,7 @@
                 <ul class="navbar-nav ms-auto">
                     <li class="nav-item"><a class="nav-link {% if request.resolver_match.url_name == 'home' %}active{% endif %}" href="{% url 'home' %}">Strona główna</a></li>
                     <li class="nav-item"><a class="nav-link {% if request.resolver_match.url_name == 'service_list' %}active{% endif %}" href="{% url 'service_list' %}">Usługi</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#">Sklep</a></li>
+                    <li class="nav-item"><a class="nav-link {% if request.resolver_match.url_name == 'product_list' %}active{% endif %}" href="{% url 'product_list' %}">Sklep</a></li>
                     <li class="nav-item"><a class="nav-link {% if request.resolver_match.url_name == 'contact' %}active{% endif %}" href="{% url 'contact' %}">Kontakt</a></li>
                     <li class="nav-item"><a class="nav-link" href="#">Zaloguj</a></li>
                 </ul>
