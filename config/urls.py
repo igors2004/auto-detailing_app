@@ -24,6 +24,7 @@ urlpatterns = [
     path('', include('core.urls')),
     path('', include('bookings.urls')),
     path('', include('shop.urls')),
+    path('konto/', include('accounts.urls')),
 ]
 
 if settings.DEBUG:
