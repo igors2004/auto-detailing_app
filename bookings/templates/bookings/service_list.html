@@ -1,0 +1,26 @@
+{% extends 'core/base.html' %}
+
+{% block title %}Usługi – Studio Auto Detailingu{% endblock %}
+
+{% block content %}
+<h1 class="mb-4">Nasze usługi</h1>
+
+<div class="row g-4">
+    {% for service in services %}
+    <div class="col-md-6 col-lg-4">
+        <div class="card h-100">
+            <div class="card-body">
+                <h2 class="h5 card-title">{{ service.name }}</h2>
+                <p class="card-text text-muted">{{ service.description }}</p>
+            </div>
+            <div class="card-footer bg-transparent d-flex justify-content-between">
+                <span class="fw-bold">{{ service.price }} zł</span>
+                <span class="text-muted">{{ service.duration_minutes }} min</span>
+            </div>
+        </div>
+    </div>
+    {% empty %}
+    <p>Brak dostępnych usług.</p>
+    {% endfor %}
+</div>
+{% endblock %}
