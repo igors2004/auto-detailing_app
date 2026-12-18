@@ -1,0 +1,39 @@
+{% extends 'core/base.html' %}
+
+{% block title %}Rezerwacja – Studio Auto Detailingu{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-7">
+        <h1 class="h3 mb-4">Zarezerwuj termin</h1>
+
+        <div class="card mb-4">
+            <div class="card-body">
+                <h2 class="h5 mb-3">1. Wybierz usługę i dzień</h2>
+                <form method="get" novalidate>
+                    {% include 'core/_form_fields.html' with form=search_form %}
+                    <button type="submit" class="btn btn-outline-primary">Pokaż wolne terminy</button>
+                </form>
+            </div>
+        </div>
+
+        {% if service %}
+        <div class="card">
+            <div class="card-body">
+                <h2 class="h5 mb-1">2. {{ service.name }}</h2>
+                <p class="text-muted mb-3">{{ day|date:"l, j E Y" }} · {{ service.duration_minutes }} min · {{ service.price }} zł</p>
+                {% if slots %}
+                <form method="post" novalidate>
+                    {% csrf_token %}
+                    {% include 'core/_form_fields.html' with form=booking_form %}
+                    <button type="submit" class="btn btn-primary w-100">Rezerwuję</button>
+                </form>
+                {% else %}
+                <div class="alert alert-warning mb-0">Brak wolnych terminów tego dnia. Wybierz inny dzień.</div>
+                {% endif %}
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

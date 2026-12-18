@@ -16,6 +16,7 @@
             <div class="card-footer bg-transparent d-flex justify-content-between">
                 <span class="fw-bold">{{ service.price }} zł</span>
                 <span class="text-muted">{{ service.duration_minutes }} min</span>
+                <a href="{% url 'booking_create' %}?service={{ service.id }}" class="btn btn-sm btn-primary">Zarezerwuj</a>
             </div>
         </div>
     </div>
