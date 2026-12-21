@@ -1,0 +1,44 @@
+{% extends 'core/base.html' %}
+
+{% block title %}Kalendarz rezerwacji – Studio Auto Detailingu{% endblock %}
+
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+    <h1 class="h3 mb-0">Kalendarz rezerwacji</h1>
+    <div class="btn-group">
+        <a class="btn btn-outline-dark" href="?tydzien={{ previous_week|date:'Y-m-d' }}">&laquo; Poprzedni</a>
+        <a class="btn btn-outline-dark" href="{% url 'booking_calendar' %}">Ten tydzień</a>
+        <a class="btn btn-outline-dark" href="?tydzien={{ next_week|date:'Y-m-d' }}">Następny &raquo;</a>
+    </div>
+</div>
+<p class="text-muted">{{ monday|date:"j E" }} – {{ sunday|date:"j E Y" }}</p>
+
+<div class="calendar-grid">
+    {% for day in days %}
+    <div class="card {% if day.is_today %}border-primary{% endif %}">
+        <div class="card-header {% if day.is_today %}text-bg-primary{% endif %}">
+            <div class="fw-bold">{{ day.date|date:"l" }}</div>
+            <small>{{ day.date|date:"j E" }}</small>
+        </div>
+        <div class="card-body p-2">
+            {% if day.hours %}
+            <p class="small text-muted mb-2">{{ day.hours.0|time:"H:i" }}–{{ day.hours.1|time:"H:i" }}</p>
+            {% for booking in day.bookings %}
+            <a href="{% url 'admin:bookings_booking_change' booking.pk %}" class="d-block border rounded p-2 mb-2 text-decoration-none text-body">
+                <div class="fw-bold small">{{ booking.start|date:"H:i" }}–{{ booking.end|date:"H:i" }}</div>
+                <div class="small">{{ booking.service.name }}</div>
+                <div class="small text-muted">{{ booking.user.username }} · {{ booking.car }}</div>
+                <div class="small text-muted">{{ booking.phone }}</div>
+                <span class="badge {% if booking.status == 'confirmed' %}text-bg-success{% elif booking.status == 'pending' %}text-bg-warning{% else %}text-bg-secondary{% endif %}">{{ booking.get_status_display }}</span>
+            </a>
+            {% empty %}
+            <p class="small text-muted mb-0">Brak rezerwacji</p>
+            {% endfor %}
+            {% else %}
+            <p class="small text-muted mb-0">Nieczynne</p>
+            {% endif %}
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

@@ -27,6 +27,10 @@
                         <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">{{ user.username }}</a>
                         <ul class="dropdown-menu dropdown-menu-end">
                             <li><a class="dropdown-item" href="{% url 'my_bookings' %}">Moje rezerwacje</a></li>
+                            {% if user.is_staff %}
+                            <li><a class="dropdown-item" href="{% url 'booking_calendar' %}">Kalendarz rezerwacji</a></li>
+                            <li><a class="dropdown-item" href="{% url 'admin:index' %}">Panel administracyjny</a></li>
+                            {% endif %}
                             <li><hr class="dropdown-divider"></li>
                             <li>
                                 <form method="post" action="{% url 'logout' %}">

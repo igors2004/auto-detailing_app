@@ -1,4 +1,6 @@
-from datetime import datetime
+from datetime import date, datetime, time, timedelta
+
+from django.contrib.admin.views.decorators import staff_member_required
 
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
@@ -9,6 +11,7 @@ from django.views.decorators.http import require_POST
 
 from .forms import BookingForm, SlotSearchForm
 from .models import Booking, Service
+from .schedule import get_opening_hours
 
 
 def service_list(request):
@@ -81,3 +84,41 @@ def booking_cancel(request, pk):
     else:
         messages.error(request, 'Tej rezerwacji nie można już anulować.')
     return redirect('my_bookings')
+
+@staff_member_required
+def booking_calendar(request):
+    try:
+        selected = date.fromisoformat(request.GET.get('tydzien', ''))
+    except ValueError:
+        selected = timezone.localdate()
+
+    monday = selected - timedelta(days=selected.weekday())
+    week_start = timezone.make_aware(datetime.combine(monday, time.min))
+    week_end = week_start + timedelta(days=7)
+
+    bookings = list(
+        Booking.objects.filter(start__gte=week_start, start__lt=week_end)
+        .exclude(status=Booking.Status.CANCELLED)
+        .select_related('service', 'user')
+        .order_by('start')
+    )
+
+    today = timezone.localdate()
+    days = []
+    for offset in range(7):
+        day = monday + timedelta(days=offset)
+        days.append({
+            'date': day,
+            'hours': get_opening_hours(day),
+            'is_today': day == today,
+            'bookings': [b for b in bookings if timezone.localtime(b.start).date() == day],
+        })
+
+    context = {
+        'days': days,
+        'monday': monday,
+        'sunday': monday + timedelta(days=6),
+        'previous_week': monday - timedelta(days=7),
+        'next_week': monday + timedelta(days=7),
+    }
+    return render(request, 'bookings/booking_calendar.html', context)
