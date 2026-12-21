@@ -1,0 +1,44 @@
+{% if bookings %}
+<div class="table-responsive">
+    <table class="table align-middle">
+        <thead>
+            <tr>
+                <th>Termin</th>
+                <th>Usługa</th>
+                <th>Samochód</th>
+                <th>Cena</th>
+                <th>Status</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for booking in bookings %}
+            <tr>
+                <td>
+                    {{ booking.start|date:"j E Y" }}<br>
+                    <small class="text-muted">{{ booking.start|date:"H:i" }}–{{ booking.end|date:"H:i" }}</small>
+                </td>
+                <td>{{ booking.service.name }}</td>
+                <td>{{ booking.car }}</td>
+                <td>{{ booking.price }} zł</td>
+                <td>
+                    <span class="badge {% if booking.status == 'confirmed' %}text-bg-success{% elif booking.status == 'pending' %}text-bg-warning{% elif booking.status == 'completed' %}text-bg-secondary{% else %}text-bg-light border{% endif %}">
+                        {{ booking.get_status_display }}
+                    </span>
+                </td>
+                <td class="text-end">
+                    {% if booking.can_cancel %}
+                    <form method="post" action="{% url 'booking_cancel' booking.pk %}" onsubmit="return confirm('Czy na pewno anulować tę rezerwację?');">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-sm btn-outline-danger">Anuluj</button>
+                    </form>
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% else %}
+<p class="text-muted">Brak rezerwacji.</p>
+{% endif %}

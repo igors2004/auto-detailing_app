@@ -3,10 +3,12 @@ from datetime import datetime
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.core.exceptions import ValidationError
-from django.shortcuts import redirect, render
+from django.shortcuts import get_object_or_404, redirect, render
+from django.utils import timezone
+from django.views.decorators.http import require_POST
 
 from .forms import BookingForm, SlotSearchForm
-from .models import Service
+from .models import Booking, Service
 
 
 def service_list(request):
@@ -44,7 +46,7 @@ def booking_create(request):
                 else:
                     booking.save()
                     messages.success(request, f'Zarezerwowano termin: {booking}.')
-                    return redirect('home')
+                    return redirect('my_bookings')
         else:
             booking_form = BookingForm(slots=slots)
 
@@ -56,3 +58,26 @@ def booking_create(request):
         'slots': slots,
     }
     return render(request, 'bookings/booking_form.html', context)
+
+@login_required
+def my_bookings(request):
+    bookings = request.user.bookings.select_related('service')
+    now = timezone.now()
+    context = {
+        'upcoming': bookings.filter(start__gte=now).order_by('start'),
+        'past': bookings.filter(start__lt=now).order_by('-start'),
+    }
+    return render(request, 'bookings/my_bookings.html', context)
+
+
+@login_required
+@require_POST
+def booking_cancel(request, pk):
+    booking = get_object_or_404(Booking, pk=pk, user=request.user)
+    if booking.can_cancel():
+        booking.status = Booking.Status.CANCELLED
+        booking.save()
+        messages.info(request, f'Anulowano rezerwację: {booking}.')
+    else:
+        messages.error(request, 'Tej rezerwacji nie można już anulować.')
+    return redirect('my_bookings')

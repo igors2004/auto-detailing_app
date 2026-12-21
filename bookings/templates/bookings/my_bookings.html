@@ -1,0 +1,17 @@
+{% extends 'core/base.html' %}
+
+{% block title %}Moje rezerwacje – Studio Auto Detailingu{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1 class="h3 mb-0">Moje rezerwacje</h1>
+    <a href="{% url 'booking_create' %}" class="btn btn-primary">Nowa rezerwacja</a>
+</div>
+
+<h2 class="h5">Nadchodzące</h2>
+{% include 'bookings/_booking_table.html' with bookings=upcoming %}
+<p class="small text-muted">Rezerwację można anulować najpóźniej 24 godziny przed wizytą.</p>
+
+<h2 class="h5 mt-5">Historia</h2>
+{% include 'bookings/_booking_table.html' with bookings=past %}
+{% endblock %}

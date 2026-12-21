@@ -8,7 +8,7 @@ from django.db import models
 from django.db.models.functions import Lower
 from django.utils import timezone
 
-from .schedule import SLOT_MINUTES, get_opening_hours
+from .schedule import CANCEL_DEADLINE_HOURS, SLOT_MINUTES, get_opening_hours
 
 class Service(models.Model):
     name = models.CharField('nazwa', max_length=100)
@@ -152,6 +152,14 @@ class Booking(models.Model):
 
         if Booking.overlapping(start, end, exclude_pk=self.pk).exists():
             raise ValidationError({'start': 'Ten termin koliduje z inną rezerwacją.'})
+
+    def can_cancel(self):
+        """Czy klient może jeszcze sam anulować tę rezerwację."""
+        deadline = self.start - timedelta(hours=CANCEL_DEADLINE_HOURS)
+        return (
+            self.status in (self.Status.PENDING, self.Status.CONFIRMED)
+            and timezone.now() < deadline
+        )
 
     def save(self, *args, **kwargs):
         self.end = self.start + timedelta(minutes=self.service.duration_minutes)

@@ -18,3 +18,5 @@ OPENING_HOURS = {
 def get_opening_hours(day):
     """Zwraca (otwarcie, zamknięcie) dla danego dnia albo None, gdy nieczynne."""
     return OPENING_HOURS[day.weekday()]
+
+CANCEL_DEADLINE_HOURS = 24
