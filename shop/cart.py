@@ -22,6 +22,22 @@ class Cart:
         self.save()
         return True
 
+    def update(self, product, quantity):
+        """Ustawia ilość produktu. Zwraca False, gdy w magazynie jest za mało sztuk."""
+        if quantity > product.stock:
+            return False
+        self.items[str(product.pk)] = quantity
+        self.save()
+        return True
+
+    def remove(self, product):
+        self.items.pop(str(product.pk), None)
+        self.save()
+
+    def clear(self):
+        self.items.clear()
+        self.save()
+
     def save(self):
         self.session.modified = True
 

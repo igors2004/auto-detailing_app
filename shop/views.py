@@ -51,3 +51,23 @@ def cart_add(request, pk):
 
 def cart_detail(request):
     return render(request, 'shop/cart_detail.html', {'cart': Cart(request)})
+
+@require_POST
+def cart_update(request, pk):
+    product = get_object_or_404(Product, pk=pk)
+    form = AddToCartForm(request.POST)
+    if not form.is_valid():
+        messages.error(request, 'Podaj poprawną ilość.')
+    elif Cart(request).update(product, form.cleaned_data['quantity']):
+        messages.success(request, 'Zaktualizowano koszyk.')
+    else:
+        messages.warning(request, f'W magazynie jest tylko {product.stock} szt. produktu {product.name}.')
+    return redirect('cart_detail')
+
+
+@require_POST
+def cart_remove(request, pk):
+    product = get_object_or_404(Product, pk=pk)
+    Cart(request).remove(product)
+    messages.info(request, f'Usunięto z koszyka: {product.name}.')
+    return redirect('cart_detail')
