@@ -1,0 +1,42 @@
+{% extends 'core/base.html' %}
+
+{% block title %}Zamówienie – Studio Auto Detailingu{% endblock %}
+
+{% block content %}
+<h1 class="h3 mb-4">Składanie zamówienia</h1>
+
+<div class="row g-4">
+    <div class="col-lg-7">
+        <div class="card">
+            <div class="card-body">
+                <h2 class="h5 mb-3">Dane do wysyłki</h2>
+                <form method="post" novalidate>
+                    {% csrf_token %}
+                    {% include 'core/_form_fields.html' %}
+                    <p class="small text-muted">Płatność przy odbiorze.</p>
+                    <button type="submit" class="btn btn-primary w-100">Zamawiam i płacę przy odbiorze</button>
+                </form>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-5">
+        <div class="card">
+            <div class="card-body">
+                <h2 class="h5 mb-3">Podsumowanie</h2>
+                <ul class="list-group list-group-flush mb-3">
+                    {% for item in cart %}
+                    <li class="list-group-item d-flex justify-content-between px-0">
+                        <span>{{ item.product.name }} × {{ item.quantity }}</span>
+                        <span>{{ item.total }} zł</span>
+                    </li>
+                    {% endfor %}
+                </ul>
+                <div class="d-flex justify-content-between fw-bold">
+                    <span>Razem</span>
+                    <span>{{ cart.total }} zł</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

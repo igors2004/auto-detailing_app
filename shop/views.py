@@ -1,10 +1,12 @@
 from django.contrib import messages
+from django.contrib.auth.decorators import login_required
 from django.shortcuts import get_object_or_404, redirect, render
 from django.views.decorators.http import require_POST
 
 from .cart import Cart
-from .forms import AddToCartForm
-from .models import Category, Product
+from .forms import AddToCartForm, OrderForm
+from .models import Category, Order, Product
+from .services import OutOfStockError, place_order
 
 
 def product_list(request):
@@ -71,3 +73,39 @@ def cart_remove(request, pk):
     Cart(request).remove(product)
     messages.info(request, f'Usunięto z koszyka: {product.name}.')
     return redirect('cart_detail')
+
+@login_required
+def checkout(request):
+    cart = Cart(request)
+    if not len(cart):
+        messages.info(request, 'Twój koszyk jest pusty.')
+        return redirect('product_list')
+
+    if request.method == 'POST':
+        form = OrderForm(request.POST)
+        if form.is_valid():
+            try:
+                order = place_order(request.user, form, cart)
+            except OutOfStockError as error:
+                messages.error(request, str(error))
+                return redirect('cart_detail')
+            cart.clear()
+            messages.success(request, f'Dziękujemy! Przyjęliśmy {order}.')
+            return redirect('order_detail', pk=order.pk)
+    else:
+        user = request.user
+        form = OrderForm(initial={
+            'first_name': user.first_name,
+            'last_name': user.last_name,
+            'email': user.email,
+        })
+
+    return render(request, 'shop/checkout.html', {'form': form, 'cart': cart})
+
+
+@login_required
+def order_detail(request, pk):
+    order = get_object_or_404(
+        Order.objects.prefetch_related('items__product'), pk=pk, user=request.user
+    )
+    return render(request, 'shop/order_detail.html', {'order': order})
