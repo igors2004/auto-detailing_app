@@ -109,3 +109,9 @@ def order_detail(request, pk):
         Order.objects.prefetch_related('items__product'), pk=pk, user=request.user
     )
     return render(request, 'shop/order_detail.html', {'order': order})
+
+@login_required
+def my_orders(request):
+    orders = request.user.orders.prefetch_related('items')
+    return render(request, 'shop/my_orders.html', {'orders': orders})
+    

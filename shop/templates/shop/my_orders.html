@@ -1,0 +1,35 @@
+{% extends 'core/base.html' %}
+
+{% block title %}Moje zamówienia – Studio Auto Detailingu{% endblock %}
+
+{% block content %}
+<h1 class="h3 mb-4">Moje zamówienia</h1>
+
+{% if orders %}
+<div class="table-responsive">
+    <table class="table align-middle">
+        <thead>
+            <tr>
+                <th>Numer</th>
+                <th>Data</th>
+                <th class="text-end">Wartość</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for order in orders %}
+            <tr>
+                <td><a href="{% url 'order_detail' order.pk %}">{{ order }}</a></td>
+                <td>{{ order.created_at|date:"j E Y, H:i" }}</td>
+                <td class="text-end">{{ order.total }} zł</td>
+                <td><span class="badge text-bg-secondary">{{ order.get_status_display }}</span></td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% else %}
+<p>Nie masz jeszcze żadnych zamówień.</p>
+<a href="{% url 'product_list' %}" class="btn btn-primary">Przejdź do sklepu</a>
+{% endif %}
+{% endblock %}
