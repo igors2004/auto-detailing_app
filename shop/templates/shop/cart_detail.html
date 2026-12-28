@@ -1,0 +1,41 @@
+{% extends 'core/base.html' %}
+
+{% block title %}Koszyk – Studio Auto Detailingu{% endblock %}
+
+{% block content %}
+<h1 class="h3 mb-4">Koszyk</h1>
+
+{% if cart_count %}
+<div class="table-responsive">
+    <table class="table align-middle">
+        <thead>
+            <tr>
+                <th>Produkt</th>
+                <th>Cena</th>
+                <th>Ilość</th>
+                <th class="text-end">Wartość</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in cart %}
+            <tr>
+                <td><a href="{% url 'product_detail' item.product.pk %}">{{ item.product.name }}</a></td>
+                <td>{{ item.product.price }} zł</td>
+                <td>{{ item.quantity }}</td>
+                <td class="text-end">{{ item.total }} zł</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+        <tfoot>
+            <tr>
+                <th colspan="3">Razem</th>
+                <th class="text-end">{{ cart.total }} zł</th>
+            </tr>
+        </tfoot>
+    </table>
+</div>
+{% else %}
+<p>Twój koszyk jest pusty.</p>
+<a href="{% url 'product_list' %}" class="btn btn-primary">Przejdź do sklepu</a>
+{% endif %}
+{% endblock %}

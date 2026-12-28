@@ -1,5 +1,9 @@
-from django.shortcuts import render
+from django.contrib import messages
+from django.shortcuts import get_object_or_404, redirect, render
+from django.views.decorators.http import require_POST
 
+from .cart import Cart
+from .forms import AddToCartForm
 from .models import Category, Product
 
 
@@ -19,3 +23,31 @@ def product_list(request):
         'selected_category': selected_category,
     }
     return render(request, 'shop/product_list.html', context)
+
+def product_detail(request, pk):
+    product = get_object_or_404(
+        Product.objects.select_related('category'), pk=pk, is_active=True
+    )
+    context = {
+        'product': product,
+        'form': AddToCartForm(),
+        'in_cart': Cart(request).items.get(str(product.pk), 0),
+    }
+    return render(request, 'shop/product_detail.html', context)
+
+
+@require_POST
+def cart_add(request, pk):
+    product = get_object_or_404(Product, pk=pk, is_active=True)
+    form = AddToCartForm(request.POST)
+    if not form.is_valid():
+        messages.error(request, 'Podaj poprawną ilość.')
+    elif Cart(request).add(product, form.cleaned_data['quantity']):
+        messages.success(request, f'Dodano do koszyka: {product.name}.')
+    else:
+        messages.warning(request, 'W magazynie nie ma tylu sztuk tego produktu.')
+    return redirect('product_detail', pk=product.pk)
+
+
+def cart_detail(request):
+    return render(request, 'shop/cart_detail.html', {'cart': Cart(request)})

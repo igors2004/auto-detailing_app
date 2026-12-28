@@ -1,0 +1,44 @@
+{% extends 'core/base.html' %}
+
+{% block title %}{{ product.name }} – Sklep{% endblock %}
+
+{% block content %}
+<nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="{% url 'product_list' %}">Sklep</a></li>
+        <li class="breadcrumb-item"><a href="{% url 'product_list' %}?kategoria={{ product.category.id }}">{{ product.category.name }}</a></li>
+        <li class="breadcrumb-item active" aria-current="page">{{ product.name }}</li>
+    </ol>
+</nav>
+
+<div class="row g-4">
+    <div class="col-md-6">
+        {% if product.image %}
+        <img src="{{ product.image.url }}" class="img-fluid rounded" alt="{{ product.name }}">
+        {% else %}
+        <div class="product-img bg-light rounded d-flex align-items-center justify-content-center text-muted">Brak zdjęcia</div>
+        {% endif %}
+    </div>
+    <div class="col-md-6">
+        <h1 class="h3">{{ product.name }}</h1>
+        <p class="fs-4 fw-bold">{{ product.price }} zł</p>
+        {% if product.description %}
+        <p>{{ product.description|linebreaksbr }}</p>
+        {% endif %}
+
+        {% if product.stock > 0 %}
+        <p class="text-success mb-1">Dostępny: {{ product.stock }} szt.</p>
+        {% if in_cart %}
+        <p class="small text-muted">W Twoim koszyku: {{ in_cart }} szt.</p>
+        {% endif %}
+        <form method="post" action="{% url 'cart_add' product.pk %}" class="d-flex gap-2 mt-3" novalidate>
+            {% csrf_token %}
+            {{ form.quantity }}
+            <button type="submit" class="btn btn-primary">Dodaj do koszyka</button>
+        </form>
+        {% else %}
+        <p class="text-secondary">Produkt chwilowo niedostępny.</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
