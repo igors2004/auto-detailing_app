@@ -46,6 +46,7 @@ Następnie:
 ```powershell
 python manage.py migrate
 python manage.py loaddata demo_data.json
+Copy-Item -Recurse demo_media media
 python manage.py createsuperuser
 python manage.py runserver
 ```
@@ -53,7 +54,15 @@ python manage.py runserver
 Aplikacja będzie dostępna pod adresem http://127.0.0.1:8000/, a panel administracyjny
 pod adresem http://127.0.0.1:8000/admin/.
 
-Dane demonstracyjne zawierają usługi, kategorie i produkty (bez zdjęć).
+Dane demonstracyjne zawierają usługi, kategorie i produkty wraz ze zdjęciami.
+
+### Źródła zdjęć
+
+Zdjęcia produktów pochodzą z serwisu [Unsplash](https://unsplash.com) (licencja Unsplash):
+
+- [Quick Detailer](https://unsplash.com/photos/a-man-waxing-a-car-in-a-garage-d9KJ5aIx27E)
+- [Wosk](https://unsplash.com/photos/water-droplets-on-blue-waxed-surface-BacgPmJPIVU)
+- [Tapicerka](https://unsplash.com/photos/a-woman-in-a-green-shirt-and-black-gloves-vacuuming-a-gray-ottoman-5TXz228u4eo)
 
 ## Testy
 
