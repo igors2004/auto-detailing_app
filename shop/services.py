@@ -15,19 +15,19 @@ def place_order(user, form, cart):
     order.save()
 
     for item in cart:
-        product = Product.objects.select_for_update().get(pk=item['product'].pk)
-        if item['quantity'] > product.stock:
+        product = Product.objects.select_for_update().get(pk=item["product"].pk)
+        if item["quantity"] > product.stock:
             raise OutOfStockError(
-                f'Produkt „{product.name}” jest dostępny tylko w liczbie {product.stock} szt. '
-                f'Zmień ilość w koszyku.'
+                f"Produkt „{product.name}” jest dostępny tylko w liczbie {product.stock} szt. "
+                f"Zmień ilość w koszyku."
             )
         OrderItem.objects.create(
             order=order,
             product=product,
             price=product.price,
-            quantity=item['quantity'],
+            quantity=item["quantity"],
         )
-        product.stock -= item['quantity']
-        product.save(update_fields=['stock'])
+        product.stock -= item["quantity"]
+        product.save(update_fields=["stock"])
 
     return order

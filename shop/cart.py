@@ -2,7 +2,7 @@ from decimal import Decimal
 
 from .models import Product
 
-CART_SESSION_KEY = 'cart'
+CART_SESSION_KEY = "cart"
 
 
 class Cart:
@@ -46,13 +46,13 @@ class Cart:
         for product in products:
             quantity = self.items[str(product.pk)]
             yield {
-                'product': product,
-                'quantity': quantity,
-                'total': product.price * quantity,
+                "product": product,
+                "quantity": quantity,
+                "total": product.price * quantity,
             }
 
     def __len__(self):
         return sum(self.items.values())
 
     def total(self):
-        return sum((item['total'] for item in self), Decimal('0.00'))
+        return sum((item["total"] for item in self), Decimal("0.00"))

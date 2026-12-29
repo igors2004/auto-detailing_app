@@ -7,17 +7,21 @@ from django.db import migrations, models
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('bookings', '0001_initial'),
+        ("bookings", "0001_initial"),
     ]
 
     operations = [
         migrations.AlterField(
-            model_name='service',
-            name='name',
-            field=models.CharField(max_length=100, verbose_name='nazwa'),
+            model_name="service",
+            name="name",
+            field=models.CharField(max_length=100, verbose_name="nazwa"),
         ),
         migrations.AddConstraint(
-            model_name='service',
-            constraint=models.UniqueConstraint(django.db.models.functions.text.Lower('name'), name='unique_service_name_case_insensitive', violation_error_message='Usługa o tej nazwie już istnieje (wielkość liter nie ma znaczenia).'),
+            model_name="service",
+            constraint=models.UniqueConstraint(
+                django.db.models.functions.text.Lower("name"),
+                name="unique_service_name_case_insensitive",
+                violation_error_message="Usługa o tej nazwie już istnieje (wielkość liter nie ma znaczenia).",
+            ),
         ),
     ]

@@ -10,31 +10,32 @@ from django.utils import timezone
 
 from .schedule import CANCEL_DEADLINE_HOURS, SLOT_MINUTES, get_opening_hours
 
+
 class Service(models.Model):
-    name = models.CharField('nazwa', max_length=100)
-    description = models.TextField('opis', blank=True)
+    name = models.CharField("nazwa", max_length=100)
+    description = models.TextField("opis", blank=True)
     price = models.DecimalField(
-        'cena (zł)',
+        "cena (zł)",
         max_digits=8,
         decimal_places=2,
-        validators=[MinValueValidator(Decimal('0.00'))],
+        validators=[MinValueValidator(Decimal("0.00"))],
     )
     duration_minutes = models.PositiveIntegerField(
-        'czas trwania (min)',
+        "czas trwania (min)",
         validators=[MinValueValidator(15)],
     )
-    is_active = models.BooleanField('aktywna', default=True)
-    created_at = models.DateTimeField('utworzono', auto_now_add=True)
+    is_active = models.BooleanField("aktywna", default=True)
+    created_at = models.DateTimeField("utworzono", auto_now_add=True)
 
     class Meta:
-        verbose_name = 'usługa'
-        verbose_name_plural = 'usługi'
-        ordering = ['name']
+        verbose_name = "usługa"
+        verbose_name_plural = "usługi"
+        ordering = ["name"]
         constraints = [
             models.UniqueConstraint(
-                Lower('name'),
-                name='unique_service_name_case_insensitive',
-                violation_error_message='Usługa o tej nazwie już istnieje (wielkość liter nie ma znaczenia).',
+                Lower("name"),
+                name="unique_service_name_case_insensitive",
+                violation_error_message="Usługa o tej nazwie już istnieje (wielkość liter nie ma znaczenia).",
             ),
         ]
 
@@ -56,64 +57,71 @@ class Service(models.Model):
         busy = list(
             Booking.objects.filter(start__lt=closing_time, end__gt=current)
             .exclude(status=Booking.Status.CANCELLED)
-            .values_list('start', 'end')
+            .values_list("start", "end")
         )
 
         slots = []
         while current + duration <= closing_time:
             slot_end = current + duration
-            is_free = all(slot_end <= busy_start or current >= busy_end
-                          for busy_start, busy_end in busy)
+            is_free = all(
+                slot_end <= busy_start or current >= busy_end
+                for busy_start, busy_end in busy
+            )
             if current > now and is_free:
                 slots.append(current)
             current += timedelta(minutes=SLOT_MINUTES)
         return slots
 
+
 class Booking(models.Model):
     class Status(models.TextChoices):
-        PENDING = 'pending', 'oczekująca'
-        CONFIRMED = 'confirmed', 'potwierdzona'
-        COMPLETED = 'completed', 'zrealizowana'
-        CANCELLED = 'cancelled', 'anulowana'
+        PENDING = "pending", "oczekująca"
+        CONFIRMED = "confirmed", "potwierdzona"
+        COMPLETED = "completed", "zrealizowana"
+        CANCELLED = "cancelled", "anulowana"
 
     user = models.ForeignKey(
         settings.AUTH_USER_MODEL,
         on_delete=models.PROTECT,
-        related_name='bookings',
-        verbose_name='klient',
+        related_name="bookings",
+        verbose_name="klient",
     )
     service = models.ForeignKey(
         Service,
         on_delete=models.PROTECT,
-        related_name='bookings',
-        verbose_name='usługa',
+        related_name="bookings",
+        verbose_name="usługa",
     )
-    start = models.DateTimeField('początek')
-    end = models.DateTimeField('koniec', editable=False)
-    price = models.DecimalField('cena (zł)', max_digits=8, decimal_places=2, editable=False)
-    car = models.CharField('samochód (marka i model)', max_length=100)
+    start = models.DateTimeField("początek")
+    end = models.DateTimeField("koniec", editable=False)
+    price = models.DecimalField(
+        "cena (zł)", max_digits=8, decimal_places=2, editable=False
+    )
+    car = models.CharField("samochód (marka i model)", max_length=100)
     phone = models.CharField(
-        'telefon',
+        "telefon",
         max_length=20,
-        validators=[RegexValidator(r'^\+?[0-9 ]{9,15}$', 'Podaj poprawny numer telefonu.')],
+        validators=[
+            RegexValidator(r"^\+?[0-9 ]{9,15}$", "Podaj poprawny numer telefonu.")
+        ],
     )
-    notes = models.TextField('uwagi', blank=True)
+    notes = models.TextField("uwagi", blank=True)
     status = models.CharField(
-        'status',
+        "status",
         max_length=20,
         choices=Status.choices,
         default=Status.PENDING,
     )
-    created_at = models.DateTimeField('utworzono', auto_now_add=True)
+    created_at = models.DateTimeField("utworzono", auto_now_add=True)
 
     class Meta:
-        verbose_name = 'rezerwacja'
-        verbose_name_plural = 'rezerwacje'
-        ordering = ['start']
+        verbose_name = "rezerwacja"
+        verbose_name_plural = "rezerwacje"
+        ordering = ["start"]
 
     def __str__(self):
         local_start = timezone.localtime(self.start)
-        return f'{self.service} – {local_start:%d.%m.%Y %H:%M}'
+        return f"{self.service} – {local_start:%d.%m.%Y %H:%M}"
 
     @classmethod
     def overlapping(cls, start, end, exclude_pk=None):
@@ -127,31 +135,40 @@ class Booking(models.Model):
 
     def clean(self):
         super().clean()
-        if not self.start or not self.service_id or self.status == self.Status.CANCELLED:
+        if (
+            not self.start
+            or not self.service_id
+            or self.status == self.Status.CANCELLED
+        ):
             return
 
         start = timezone.localtime(self.start)
         end = start + timedelta(minutes=self.service.duration_minutes)
 
-        start_changed = self._state.adding or not Booking.objects.filter(
-            pk=self.pk, start=self.start
-        ).exists()
+        start_changed = (
+            self._state.adding
+            or not Booking.objects.filter(pk=self.pk, start=self.start).exists()
+        )
         if start_changed and start < timezone.now():
-            raise ValidationError({'start': 'Nie można zarezerwować terminu w przeszłości.'})
+            raise ValidationError(
+                {"start": "Nie można zarezerwować terminu w przeszłości."}
+            )
 
         hours = get_opening_hours(start.date())
         if hours is None:
-            raise ValidationError({'start': 'W tym dniu studio jest nieczynne.'})
+            raise ValidationError({"start": "W tym dniu studio jest nieczynne."})
 
         opening, closing = hours
         if start.time() < opening or end.time() > closing or end.date() != start.date():
-            raise ValidationError({
-                'start': f'Wizyta musi mieścić się w godzinach otwarcia '
-                         f'({opening:%H:%M}–{closing:%H:%M}).'
-            })
+            raise ValidationError(
+                {
+                    "start": f"Wizyta musi mieścić się w godzinach otwarcia "
+                    f"({opening:%H:%M}–{closing:%H:%M})."
+                }
+            )
 
         if Booking.overlapping(start, end, exclude_pk=self.pk).exists():
-            raise ValidationError({'start': 'Ten termin koliduje z inną rezerwacją.'})
+            raise ValidationError({"start": "Ten termin koliduje z inną rezerwacją."})
 
     def can_cancel(self):
         """Czy klient może jeszcze sam anulować tę rezerwację."""
