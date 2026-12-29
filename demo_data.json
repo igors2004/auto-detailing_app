@@ -1,0 +1,195 @@
+[
+{
+  "model": "bookings.service",
+  "pk": 1,
+  "fields": {
+    "name": "Mycie podstawowe",
+    "description": "Ręczne mycie nadwozia metodą dwóch wiader, mycie felg i opon oraz osuszanie ręcznikami z mikrofibry. Idealne do regularnej pielęgnacji samochodu.",
+    "price": "80.00",
+    "duration_minutes": 60,
+    "is_active": true,
+    "created_at": "2026-12-04T22:45:54.623Z"
+  }
+},
+{
+  "model": "bookings.service",
+  "pk": 2,
+  "fields": {
+    "name": "Mycie premium z woskowaniem",
+    "description": "Dokładne mycie nadwozia z dekontaminacją lakieru oraz nałożenie wosku chroniącego przed wodą i zabrudzeniami przez kilka tygodni.",
+    "price": "200.00",
+    "duration_minutes": 120,
+    "is_active": true,
+    "created_at": "2026-12-04T22:46:08.479Z"
+  }
+},
+{
+  "model": "bookings.service",
+  "pk": 3,
+  "fields": {
+    "name": "Pranie tapicerki",
+    "description": "Ekstrakcyjne pranie foteli, kanapy i dywaników. Usuwa plamy, zabrudzenia i nieprzyjemne zapachy z wnętrza samochodu.",
+    "price": "350.00",
+    "duration_minutes": 180,
+    "is_active": true,
+    "created_at": "2026-12-04T22:46:19.896Z"
+  }
+},
+{
+  "model": "bookings.service",
+  "pk": 4,
+  "fields": {
+    "name": "Korekta lakieru jednoetapowa",
+    "description": "Maszynowe polerowanie usuwające drobne rysy, zmatowienia i hologramy. Przywraca głębię koloru i połysk lakieru.",
+    "price": "900.00",
+    "duration_minutes": 480,
+    "is_active": true,
+    "created_at": "2026-12-04T22:46:30.492Z"
+  }
+},
+{
+  "model": "bookings.service",
+  "pk": 5,
+  "fields": {
+    "name": "Powłoka ceramiczna",
+    "description": "Zabezpieczenie lakieru trwałą powłoką ceramiczną. Chroni przed czynnikami zewnętrznymi, ułatwia mycie i zapewnia wyraźny połysk na długi czas.",
+    "price": "1800.00",
+    "duration_minutes": 480,
+    "is_active": true,
+    "created_at": "2026-12-04T22:46:41.277Z"
+  }
+},
+{
+  "model": "shop.category",
+  "pk": 1,
+  "fields": {
+    "name": "Szampony"
+  }
+},
+{
+  "model": "shop.category",
+  "pk": 2,
+  "fields": {
+    "name": "Woski i powłoki"
+  }
+},
+{
+  "model": "shop.category",
+  "pk": 3,
+  "fields": {
+    "name": "Pielęgnacja wnętrza"
+  }
+},
+{
+  "model": "shop.category",
+  "pk": 4,
+  "fields": {
+    "name": "Akcesoria"
+  }
+},
+{
+  "model": "shop.product",
+  "pk": 1,
+  "fields": {
+    "category": 1,
+    "name": "Szampon pH neutralny 1 l",
+    "description": "Delikatny szampon o neutralnym pH, bezpieczny dla wosków i powłok ochronnych. Wydajny, dobrze się pieni.",
+    "price": "49.99",
+    "stock": 20,
+    "image": "",
+    "is_active": true,
+    "created_at": "2026-12-15T12:40:49.494Z",
+    "updated_at": "2026-12-29T18:24:29.828Z"
+  }
+},
+{
+  "model": "shop.product",
+  "pk": 2,
+  "fields": {
+    "category": 1,
+    "name": "Szampon z woskiem 500 ml",
+    "description": "Szampon z dodatkiem wosku, który podczas mycia pozostawia na lakierze cienką warstwę ochronną i połysk.",
+    "price": "39.99",
+    "stock": 17,
+    "image": "",
+    "is_active": true,
+    "created_at": "2026-12-15T12:41:05.645Z",
+    "updated_at": "2026-12-29T18:24:37.485Z"
+  }
+},
+{
+  "model": "shop.product",
+  "pk": 3,
+  "fields": {
+    "category": 2,
+    "name": "Wosk twardy Carnauba 200 g",
+    "description": "Klasyczny wosk na bazie carnauby. Nadaje lakierowi głęboki połysk i chroni go przed wodą i zabrudzeniami.",
+    "price": "129.00",
+    "stock": 1,
+    "image": "products/wosk.jpg",
+    "is_active": true,
+    "created_at": "2026-12-15T12:41:19.904Z",
+    "updated_at": "2026-12-29T18:24:48.760Z"
+  }
+},
+{
+  "model": "shop.product",
+  "pk": 4,
+  "fields": {
+    "category": 2,
+    "name": "Quick detailer 500 ml",
+    "description": "Preparat do szybkiego odświeżenia lakieru między myciami. Usuwa kurz i odciski palców, dodaje połysku.",
+    "price": "61.90",
+    "stock": 11,
+    "image": "products/quick_detailer2.jpeg",
+    "is_active": true,
+    "created_at": "2026-12-15T12:41:35.586Z",
+    "updated_at": "2026-12-29T18:24:57.545Z"
+  }
+},
+{
+  "model": "shop.product",
+  "pk": 5,
+  "fields": {
+    "category": 3,
+    "name": "Środek do czyszczenia tapicerki",
+    "description": "Skuteczny środek do czyszczenia tapicerki materiałowej i dywaników. Usuwa plamy i neutralizuje zapachy.",
+    "price": "44.50",
+    "stock": 2,
+    "image": "products/tapicerka.jpeg",
+    "is_active": true,
+    "created_at": "2026-12-15T12:41:49.269Z",
+    "updated_at": "2026-12-29T18:25:04.469Z"
+  }
+},
+{
+  "model": "shop.product",
+  "pk": 6,
+  "fields": {
+    "category": 4,
+    "name": "Ręcznik z mikrofibry 60×90",
+    "description": "Chłonny ręcznik z miękkiej mikrofibry do bezpiecznego osuszania lakieru bez smug i zarysowań.",
+    "price": "37.99",
+    "stock": 30,
+    "image": "",
+    "is_active": true,
+    "created_at": "2026-12-15T12:42:06.461Z",
+    "updated_at": "2026-12-29T18:25:11.168Z"
+  }
+},
+{
+  "model": "shop.product",
+  "pk": 7,
+  "fields": {
+    "category": 4,
+    "name": "Aplikator piankowy (2 szt.)",
+    "description": "Zestaw dwóch aplikatorów piankowych do równomiernego nakładania wosków, past i dressingów.",
+    "price": "14.99",
+    "stock": 0,
+    "image": "",
+    "is_active": true,
+    "created_at": "2026-12-15T12:42:17.694Z",
+    "updated_at": "2026-12-29T18:25:16.064Z"
+  }
+}
+]
